@@ -1,0 +1,41 @@
+{{define "content"}}
+<div class="container my-5">
+  <div class="row text-center justify-content-center">
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Health Status</h5>
+
+          {{if .DatabaseError}}
+          <div class="container mt-3">
+            <div class="alert alert-danger" role="alert">
+              <strong>Database connection error:</strong> {{.DatabaseError}}
+              <div class="small text-muted">
+                The application is running in degraded mode.
+              </div>
+            </div>
+
+            <span class="badge bg-danger"
+              ><i class="bi bi-database-down"></i> Database Dead</span
+            >
+          </div>
+          {{else}}
+          <div class="container mt-3">
+            <div class="alert alert-success" role="alert">
+              <strong>Database connection status:</strong> OK
+              <div class="small text-muted">
+                The application is running smoothly.
+              </div>
+            </div>
+
+            <span class="badge bg-success"
+              ><i class="bi bi-database-check"></i> Database OK</span
+            >
+          </div>
+          {{end}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}
